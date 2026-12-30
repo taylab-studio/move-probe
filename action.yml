@@ -1,0 +1,7 @@
+name: move-probe
+description: Prints one line
+runs:
+  using: composite
+  steps:
+    - run: echo "move-probe action ran"
+      shell: bash

@@ -1,0 +1,13 @@
+name: image
+on: { workflow_dispatch: {} }
+permissions: { contents: read, packages: write }
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - env: { TOKEN: "${{ github.token }}" }
+        run: |
+          echo "$TOKEN" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          docker build -t "ghcr.io/${{ github.repository }}:probe" .
+          docker push "ghcr.io/${{ github.repository }}:probe"
